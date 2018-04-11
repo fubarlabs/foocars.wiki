@@ -11,3 +11,13 @@ We have two other autonomous car projects running out of Fubar: MicroOtto and Ba
 
 As Fubar gains more DIY autonomous cars, the goal of foocars will stay the same: to demonstrate that the underlying technology of self-driving cars can be cheap and accessible to anyone who's interested in it. Also, we'd like to win some races!
 
+# Our approach to autonomous cars
+Even though all the cars at Fubar Labs are different, they all operate on the same principal: using a single RGB camera as input to a neural network, which outputs a steering command for the car. Since all the cars use the same method of autonomy, they all follow the same set of steps to become autonomous:
+### 1. Data Collection
+Our hardware setup uses a regular remote control and receiver, which is connected to an arduino-like microcontroller. This allows us to drive the cars and record the signals from the remote control. The RC signals are sent from the arduino to the raspberry pi, which records video from the camera. This allows us to record pairs of training data: an image from the camera, along with the correct steering command at the time that the image was recorded. These pairs of data are then transferred from the car to a computer set up for training. 
+### 2. Data Curation
+After the data is recorded, it's very important to review all of it to make sure there are no aberrant recordings. Since a neural network's behavior is determined entirely by the data used to train it, any unintentional recordings can cause unexpected results.
+### 3. Training
+Once we're certain that we've pruned any unwanted examples from our dataset, we train the network. Our network is a convolutional net, with five convolutional layers and two fully connected. Once we have a set of weights for the trained network, we transfer the weights to the car. 
+### 4. Self-Driving
+Once the weight file is on the car, the network can be run. Currently, our network only steers the car; it cant' stop the car. 
